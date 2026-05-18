@@ -49,4 +49,4 @@ The review role applies the vocabulary discipline at PR-review time:
 3. Verifies that any newly introduced terms are documented in this file before they appear in other surfaces.
 4. Verifies that adopter-specific renames (if applied) are documented in the adopter's coordination repository before they appear on a public surface.
 
-The discipline is not a style guide. It is a publication gate.
+The discipline is not a style guide. It is a release gate.
