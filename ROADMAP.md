@@ -41,7 +41,7 @@ The repository at v1 must not pursue any of the following:
 4. Customer deployment claims; production deployment claims; multi-tenant platform claims.
 5. Workshop / training / adoption field-kit content.
 6. Direct quotation, paraphrase, or diagram lift from any private input.
-7. Real packet content, handoff message content, return artifact content, or review response content from any operator's private coordination repository.
+7. Real work-package content, handoff message content, return artifact content, or review response content from any operator's private coordination repository.
 8. Hard cross-links to specific captured-run identifiers in the three flagship repositories.
 9. Any vocabulary that exports an internal control-plane lexicon.
 

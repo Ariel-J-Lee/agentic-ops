@@ -55,9 +55,9 @@ For a synthetic walkthrough that illustrates the pattern:
 
 The review role applies the separation discipline at execution-PR review time and at publication-PR review time:
 
-1. Verifies that the public-side commit contains no real packet, message, return, or review-response content from any private repository.
+1. Verifies that the public-side commit contains no real work-package, message, return, or review-response content from any private repository.
 2. Verifies that the public-side commit's vocabulary matches the canonical terms in [`vocabulary.md`](./vocabulary.md).
 3. Verifies that any synthetic walkthrough's domain does not match the operator's real engagement history.
 4. Verifies that the public-side commit makes no claim that the public artifact IS the operator's private run-state.
 
-The separation discipline is not optional. It is a publication gate.
+The separation discipline is not optional. It is a release gate.
