@@ -1,0 +1,65 @@
+flowchart LR
+    subgraph controlPlane["Control plane: coordination summary repo"]
+        humanOwner["Human owner or review authority"]
+        queue["Handoff queue"]
+        registry["Work-package registry"]
+        tracker["Tracker / backlog / board"]
+    end
+
+    subgraph runtimePlane["Execution plane: agentic-ops runtime"]
+        runner["Agent runner"]
+        machine["State machine"]
+        agent["Scoped worker agent"]
+        tree["Isolated worktree"]
+    end
+
+    subgraph privatePlane["Implementation plane"]
+        code["Implementation code"]
+        proofs["Proof trees"]
+        research["Research roots"]
+        handoff["Return artifact"]
+    end
+
+    subgraph reviewPlane["Review and integration"]
+        implpr["Implementation PR"]
+        verdict["Queue review verdict"]
+        coordpr["Coordination summary PR"]
+        fold["Tracker / backlog / registry / board fold"]
+    end
+
+    humanOwner --> queue
+    humanOwner --> registry
+    humanOwner --> tracker
+    queue --> runner
+    registry --> runner
+    runner --> machine
+    machine --> agent
+    agent --> tree
+    tree --> code
+    tree --> proofs
+    tree --> research
+    code --> implpr
+    proofs --> implpr
+    research --> implpr
+    handoff --> coordpr
+    implpr --> verdict
+    coordpr --> verdict
+    verdict --> fold
+    fold --> tracker
+
+    style humanOwner fill:#0f172a,stroke:#38bdf8
+    style queue fill:#0f172a,stroke:#38bdf8
+    style registry fill:#0f172a,stroke:#38bdf8
+    style tracker fill:#0f172a,stroke:#38bdf8
+    style runner fill:#172554,stroke:#60a5fa
+    style machine fill:#172554,stroke:#60a5fa
+    style agent fill:#172554,stroke:#60a5fa
+    style tree fill:#172554,stroke:#60a5fa
+    style code fill:#312e81,stroke:#a5b4fc
+    style proofs fill:#312e81,stroke:#a5b4fc
+    style research fill:#312e81,stroke:#a5b4fc
+    style handoff fill:#312e81,stroke:#a5b4fc
+    style implpr fill:#3f1d1d,stroke:#f97316
+    style verdict fill:#3f1d1d,stroke:#f97316
+    style coordpr fill:#3f1d1d,stroke:#f97316
+    style fold fill:#3f1d1d,stroke:#f97316

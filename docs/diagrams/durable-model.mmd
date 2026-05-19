@@ -1,0 +1,36 @@
+flowchart TB
+    humanOwner["Human owner or review authority"]
+    queue["Agent handoff queue: work package + onboarding"]
+    identity["Scoped agent identity: role + tools + allowed surfaces"]
+    worktree["Isolated worktree: branch + target repo"]
+    sm["Code-driven state machine"]
+    cli["CLI path"]
+    api["API path"]
+    outputs["Candidate writes / proof artifacts / review requests"]
+    canonGate["Canon Gate: policy + redaction + provenance"]
+    model["Local model evaluator: scoring + disagreement + commissioning support"]
+    reviewGate["Review gate authority"]
+    canonState["Commissioned canon: accepted state only"]
+
+    humanOwner --> queue --> identity --> worktree --> sm
+    sm --> cli
+    sm --> api
+    cli --> outputs
+    api --> outputs
+    outputs --> canonGate
+    canonGate --> model
+    model --> reviewGate
+    reviewGate --> canonState
+
+    style humanOwner fill:#0f172a,stroke:#38bdf8
+    style queue fill:#0f172a,stroke:#38bdf8
+    style identity fill:#0f172a,stroke:#38bdf8
+    style worktree fill:#172554,stroke:#60a5fa
+    style sm fill:#172554,stroke:#60a5fa
+    style cli fill:#172554,stroke:#60a5fa
+    style api fill:#172554,stroke:#60a5fa
+    style outputs fill:#172554,stroke:#60a5fa
+    style canonGate fill:#3f1d1d,stroke:#f97316
+    style model fill:#3f1d1d,stroke:#f97316
+    style reviewGate fill:#3f1d1d,stroke:#f97316
+    style canonState fill:#123524,stroke:#22c55e

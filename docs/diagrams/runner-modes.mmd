@@ -1,0 +1,14 @@
+stateDiagram-v2
+    [*] --> DryRun
+    DryRun --> Shadow: promotion gate cleared
+    DryRun --> DryRun: re-run / iterate
+
+    Shadow --> Canary: shadow validation accepted
+    Shadow --> DryRun: shadow defects found
+
+    Canary --> Live: canary acceptance from review authority
+    Canary --> Shadow: canary defects found
+    Canary --> Canary: bounded iteration on canary scope
+
+    Live --> Canary: live runner halted for diagnosis
+    Live --> Live: continuous operation under live policy
