@@ -1,0 +1,19 @@
+%% Diagram: runner mode promotion ladder
+%% Shows the four execution modes (DryRun, Shadow, Canary, Live) and the legal mode transitions
+%% Diagram-type: stateDiagram-v2
+%% Used embedded in: docs/architecture/runner-modes.md
+
+stateDiagram-v2
+    [*] --> DryRun
+    DryRun --> Shadow: promotion gate cleared
+    DryRun --> DryRun: re-run / iterate
+
+    Shadow --> Canary: shadow validation accepted
+    Shadow --> DryRun: shadow defects found
+
+    Canary --> Live: canary acceptance from review authority
+    Canary --> Shadow: canary defects found
+    Canary --> Canary: bounded iteration on canary scope
+
+    Live --> Canary: live runner halted for diagnosis
+    Live --> Live: continuous operation under live policy

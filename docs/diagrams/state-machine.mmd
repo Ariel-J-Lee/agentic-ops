@@ -1,0 +1,27 @@
+%% Diagram: agent state machine
+%% Shows the work-package lifecycle and the legal state transitions
+%% Diagram-type: stateDiagram-v2
+%% Used embedded in: README.md Operating Architecture section, docs/architecture/state-machine.md
+
+stateDiagram-v2
+    [*] --> EntryAbsent
+    EntryAbsent --> StatusHold: no formal queue entry
+    EntryAbsent --> ScopeConfirmation: entry found / scope requested
+
+    ScopeConfirmation --> GoIssued: review-gate go lands
+    ScopeConfirmation --> RevisionRequired: scope reply defective
+    ScopeConfirmation --> Done: entry superseded or closed
+
+    GoIssued --> Executing: worker enters scoped worktree
+    Executing --> ReviewRequested: implementation PR + coordination summary PR opened
+    Executing --> Blocked: blocker artifact filed
+
+    ReviewRequested --> Accepted: review authority accepts
+    ReviewRequested --> RevisionRequired: review authority requests revision
+    ReviewRequested --> Blocked: evidence or scope cannot satisfy work package
+
+    RevisionRequired --> Executing: worker files Pass-N fix
+    Accepted --> Done: private merge + coordination summary fold complete
+    Blocked --> Done: review authority closes or rebooks lane
+    StatusHold --> Done: review authority resolves entry gap
+    Done --> [*]

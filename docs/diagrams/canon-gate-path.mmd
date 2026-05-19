@@ -1,0 +1,48 @@
+%% Diagram: candidate write through Canon Gate to commissioned canon
+%% Shows the substrate projections, the fail-closed reject path, the review queue, the local-model evaluator, and the canon commissioning path
+%% Diagram-type: flowchart TB
+%% Used embedded in: README.md Substrate Model section, docs/architecture/candidate-writes-and-canon-gate.md
+%% Color restoration: per-node `style` directives at top level; no classDef.
+
+flowchart TB
+    action["Agent action"]
+    envelope["Candidate envelope: principal + provenance + policy version"]
+    pg["Postgres: transactional record + review state"]
+    qdrant["Qdrant: vector projection + semantic retrieval"]
+    graphEngine["First-party graph engine: typed nodes + edges + traversal"]
+    canonGate["Canon Gate: policy + redaction + anti-replay + evidence checks"]
+    reject["Fail-closed reject with audit reason"]
+    reviewQueue["Human review queue: review authority visible"]
+    model["Local model evaluator: score + compare + explain"]
+    approve["Accepted commissioning path"]
+    canonState["Commissioned canon"]
+    audit["Audit / replay trail"]
+
+    action --> envelope
+    envelope --> pg
+    envelope --> qdrant
+    envelope --> graphEngine
+    pg --> canonGate
+    qdrant --> canonGate
+    graphEngine --> canonGate
+    canonGate --> reject
+    canonGate --> reviewQueue
+    reviewQueue --> model
+    model --> approve
+    approve --> canonState
+    reject --> audit
+    reviewQueue --> audit
+    approve --> audit
+
+    style action fill:#172554,stroke:#60a5fa
+    style envelope fill:#172554,stroke:#60a5fa
+    style pg fill:#312e81,stroke:#a5b4fc
+    style qdrant fill:#312e81,stroke:#a5b4fc
+    style graphEngine fill:#312e81,stroke:#a5b4fc
+    style canonGate fill:#3f1d1d,stroke:#f97316
+    style reject fill:#3f1d1d,stroke:#f97316
+    style reviewQueue fill:#3f1d1d,stroke:#f97316
+    style model fill:#3f1d1d,stroke:#f97316
+    style approve fill:#3f1d1d,stroke:#f97316
+    style canonState fill:#123524,stroke:#22c55e
+    style audit fill:#123524,stroke:#22c55e

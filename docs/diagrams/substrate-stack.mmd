@@ -1,0 +1,44 @@
+%% Diagram: substrate stack
+%% Shows the four substrate layers (Postgres, Qdrant, graph engine, local-model layer) plus Canon Gate, review queue, and audit chain
+%% Diagram-type: flowchart TB
+%% Used embedded in: docs/architecture/substrate.md
+%% Color restoration: per-node `style` directives at top level; no classDef.
+
+flowchart TB
+    runtime["Runtime: state machine + runner + agents"]
+
+    subgraph substrate["Substrate stack"]
+        pg["Postgres: transactional truth + review state"]
+        qdrant["Qdrant: vector retrieval + semantic search"]
+        graphEngine["First-party graph engine: typed nodes + edges + traversal"]
+        modelLayer["Local model evaluator layer: scoring + classification + commissioning support"]
+    end
+
+    canonGate["Canon Gate: policy + redaction + provenance"]
+    reviewQueue["Review queue: review-authority visible"]
+    audit["Audit chain: append-only"]
+
+    runtime --> pg
+    runtime --> qdrant
+    runtime --> graphEngine
+    pg --> canonGate
+    qdrant --> canonGate
+    graphEngine --> canonGate
+    canonGate --> reviewQueue
+    canonGate --> audit
+    pg --> audit
+    qdrant --> audit
+    graphEngine --> audit
+    modelLayer --> reviewQueue
+    pg --> modelLayer
+    qdrant --> modelLayer
+    graphEngine --> modelLayer
+
+    style runtime fill:#172554,stroke:#60a5fa
+    style pg fill:#312e81,stroke:#a5b4fc
+    style qdrant fill:#312e81,stroke:#a5b4fc
+    style graphEngine fill:#312e81,stroke:#a5b4fc
+    style modelLayer fill:#312e81,stroke:#a5b4fc
+    style canonGate fill:#3f1d1d,stroke:#f97316
+    style reviewQueue fill:#3f1d1d,stroke:#f97316
+    style audit fill:#123524,stroke:#22c55e
