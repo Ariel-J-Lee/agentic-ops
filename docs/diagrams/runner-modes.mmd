@@ -1,8 +1,3 @@
-%% Diagram: runner mode promotion ladder
-%% Shows the four execution modes (DryRun, Shadow, Canary, Live) and the legal mode transitions
-%% Diagram-type: stateDiagram-v2
-%% Used embedded in: docs/architecture/runner-modes.md
-
 stateDiagram-v2
     [*] --> DryRun
     DryRun --> Shadow: promotion gate cleared
