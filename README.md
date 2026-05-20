@@ -37,6 +37,7 @@ This README is the orientation document. The longer architecture coverage and co
 - [`docs/architecture/cloud-portable-shape.md`](./docs/architecture/cloud-portable-shape.md) — local-first execution; cloud-portable target; what changes, what stays the same.
 - [`docs/architecture/glossary.md`](./docs/architecture/glossary.md) — every architecture term defined in plain workflow language.
 - [`docs/diagrams/`](./docs/diagrams/) — professional Mermaid diagram sources used across the architecture documents.
+- [`docs/study/multi-agent-architecture-reading-guide.md`](./docs/study/multi-agent-architecture-reading-guide.md) — a public-safe study path for reading a multi-agent architecture book alongside this pattern.
 - [`docs/operating-model.md`](./docs/operating-model.md), [`docs/lifecycle-and-state.md`](./docs/lifecycle-and-state.md), [`docs/vocabulary.md`](./docs/vocabulary.md), [`docs/private-vs-public.md`](./docs/private-vs-public.md) — the v1 framing documents, preserved.
 - [`templates/`](./templates/) — the v1 templates for work packages, handoff messages, return artifacts, and review responses.
 - [`examples/oss-library-maintenance/`](./examples/oss-library-maintenance/) — the v1 synthetic worked walkthrough.
